@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-quality-analysis.local/schemas/analysis-result.schema.json",
+  "title": "SkillAnalysisResult",
+  "description": "Standardized output contract returned by every analysis skill in the Code Quality & Analysis system.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "status",
+    "findings",
+    "limitations",
+    "metrics",
+    "tools_executed"
+  ],
+  "properties": {
+    "skill": {
+      "type": "string",
+      "enum": [
+        "repo-discovery",
+        "code-quality",
+        "bug-detection",
+        "security-review",
+        "architecture-review",
+        "test-analysis",
+        "documentation-review"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "failed", "not_applicable"]
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise evidence-backed summary of the skill's assessment."
+    },
+    "score": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Evidence-based category score out of 100, or null if insufficient evidence."
+    },
+    "score_rationale": {
+      "type": "string",
+      "description": "Explicit evidence justifying the assigned score or why it is null."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "file",
+          "description",
+          "recommendation",
+          "confidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]{2,5}-[0-9]{3,}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "category": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low", "informational"]
+          },
+          "file": {
+            "type": "string",
+            "description": "Repository-relative file path or 'repository-wide'."
+          },
+          "line": {
+            "type": ["integer", "null"],
+            "minimum": 1
+          },
+          "evidence": {
+            "type": "string",
+            "description": "Observed code snippet, config reference, or command output (with secrets redacted)."
+          },
+          "description": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "is_confirmed": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "tools_executed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool", "status"],
+        "properties": {
+          "tool": { "type": "string" },
+          "command": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["passed", "failed", "skipped", "not_available"]
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Cloned repositories (isolated untrusted input workspace)
+input/repositories/*
+!input/repositories/.gitkeep
+
+# Generated audit outputs (keep directory structure)
+output/reports/*
+!output/reports/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp

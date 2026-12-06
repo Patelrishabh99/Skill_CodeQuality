@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-quality-analysis.local/schemas/consolidated-audit.schema.json",
+  "title": "ConsolidatedAuditReport",
+  "description": "Machine-readable final audit payload written to output/reports/findings.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "repository",
+    "stack",
+    "scoring",
+    "category_results",
+    "findings",
+    "action_plan",
+    "limitations",
+    "execution_progress"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "repository": {
+      "type": "object",
+      "required": ["name", "url", "branch", "commit_sha", "analyzed_at"],
+      "properties": {
+        "name": { "type": "string" },
+        "owner": { "type": "string" },
+        "url": { "type": "string" },
+        "branch": { "type": "string" },
+        "commit_sha": { "type": "string" },
+        "analyzed_at": { "type": "string" },
+        "local_path": { "type": "string" },
+        "size_mb": { "type": "number" },
+        "file_count": { "type": "integer" }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "scoring": {
+      "type": "object",
+      "required": [
+        "overall_score",
+        "rating",
+        "is_complete",
+        "renormalized",
+        "methodology",
+        "categories"
+      ],
+      "properties": {
+        "overall_score": { "type": ["number", "null"] },
+        "rating": { "type": "string" },
+        "is_complete": { "type": "boolean" },
+        "renormalized": { "type": "boolean" },
+        "methodology": { "type": "string" },
+        "categories": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["weight", "effective_weight", "score", "status"],
+            "properties": {
+              "weight": { "type": "number" },
+              "effective_weight": { "type": "number" },
+              "score": { "type": ["number", "null"] },
+              "status": { "type": "string" },
+              "rationale": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "category_results": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "findings": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "severity_counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer" }
+    },
+    "action_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["priority", "title", "category", "rationale", "finding_ids"],
+        "properties": {
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+          "title": { "type": "string" },
+          "category": { "type": "string" },
+          "rationale": { "type": "string" },
+          "finding_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "execution_progress": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "status"],
+        "properties": {
+          "stage": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "running", "completed", "failed", "skipped", "partial"]
+          },
+          "detail": { "type": "string" },
+          "updated_at": { "type": "string" }
+        }
+      }
+    }
+  }
+}
